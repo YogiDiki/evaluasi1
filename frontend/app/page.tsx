@@ -15,6 +15,17 @@ type Evaluation = {
   mgmtCapable?: string;
   mgmtExplains?: string;
   mgmtMotivates?: string;
+  mgmtCommunicates?: string;
+  mgmtSupports?: string;
+  mgmtListens?: string;
+  mgmtDecisions?: string;
+  mgmtResources?: string;
+  mgmtRecognition?: string;
+  mgmtWorklife?: string;
+  mgmtConflict?: string;
+  mgmtVision?: string;
+  mgmtTrust?: string;
+  mgmtFairness?: string;
   createdAt: string;
 };
 

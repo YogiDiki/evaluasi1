@@ -56,6 +56,50 @@ module.exports = (sequelize) => {
       type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
       allowNull: true,
     },
+    mgmtCommunicates: {
+      type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
+      allowNull: true,
+    },
+    mgmtSupports: {
+      type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
+      allowNull: true,
+    },
+    mgmtListens: {
+      type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
+      allowNull: true,
+    },
+    mgmtDecisions: {
+      type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
+      allowNull: true,
+    },
+    mgmtResources: {
+      type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
+      allowNull: true,
+    },
+    mgmtRecognition: {
+      type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
+      allowNull: true,
+    },
+    mgmtWorklife: {
+      type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
+      allowNull: true,
+    },
+    mgmtConflict: {
+      type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
+      allowNull: true,
+    },
+    mgmtVision: {
+      type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
+      allowNull: true,
+    },
+    mgmtTrust: {
+      type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
+      allowNull: true,
+    },
+    mgmtFairness: {
+      type: DataTypes.ENUM('Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'),
+      allowNull: true,
+    },
   }, {
     tableName: 'Evaluations',
     timestamps: true,

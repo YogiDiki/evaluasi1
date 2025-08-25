@@ -17,7 +17,22 @@ router.post('/', async (req, res) => {
     const data = req.body;
 
     // Normalize Indonesian Likert labels to ENUM values expected by DB
-    const likertFields = ['mgmtCapable','mgmtExplains','mgmtMotivates'];
+    const likertFields = [
+      'mgmtCapable',
+      'mgmtExplains',
+      'mgmtMotivates',
+      'mgmtCommunicates',
+      'mgmtSupports',
+      'mgmtListens',
+      'mgmtDecisions',
+      'mgmtResources',
+      'mgmtRecognition',
+      'mgmtWorklife',
+      'mgmtConflict',
+      'mgmtVision',
+      'mgmtTrust',
+      'mgmtFairness',
+    ];
     const mapping = {
       'Sangat Setuju': 'Strongly Agree',
       'Setuju': 'Agree',
