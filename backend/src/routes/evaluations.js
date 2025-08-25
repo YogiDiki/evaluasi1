@@ -15,6 +15,37 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
   try {
     const data = req.body;
+
+    // Normalize Indonesian Likert labels to ENUM values expected by DB
+    const likertFields = [
+      'mgmtCapable',
+      'mgmtExplains',
+      'mgmtMotivates',
+      'mgmtCommunicates',
+      'mgmtSupports',
+      'mgmtListens',
+      'mgmtDecisions',
+      'mgmtResources',
+      'mgmtRecognition',
+      'mgmtWorklife',
+      'mgmtConflict',
+      'mgmtVision',
+      'mgmtTrust',
+      'mgmtFairness',
+    ];
+    const mapping = {
+      'Sangat Setuju': 'Strongly Agree',
+      'Setuju': 'Agree',
+      'Netral': 'Neutral',
+      'Tidak Setuju': 'Disagree',
+      'Sangat Tidak Setuju': 'Strongly Disagree',
+    };
+    for (const field of likertFields) {
+      if (data[field] && mapping[data[field]]) {
+        data[field] = mapping[data[field]];
+      }
+    }
+
     const created = await Evaluation.create(data);
     res.status(201).json(created);
   } catch (error) {
