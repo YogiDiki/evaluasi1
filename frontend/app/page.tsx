@@ -71,6 +71,19 @@ export default function Home() {
     return likertKeys.reduce((acc, key) => acc + ((e as any)[key] ? 1 : 0), 0);
   };
 
+  // Map Indonesian Likert labels to backend ENUM values
+  const mapLikertLabelToEnumValue = (label: string | undefined) => {
+    if (!label) return label;
+    const mapping: Record<string, string> = {
+      'Sangat Setuju': 'Strongly Agree',
+      'Setuju': 'Agree',
+      'Netral': 'Neutral',
+      'Tidak Setuju': 'Disagree',
+      'Sangat Tidak Setuju': 'Strongly Disagree',
+    };
+    return mapping[label] ?? label;
+  };
+
   const fetchItems = async () => {
     const res = await fetch(`${apiBase}/api/evaluations`);
     const data = await res.json();
@@ -85,10 +98,18 @@ export default function Home() {
     e.preventDefault();
     setLoading(true);
     try {
+      // Convert Likert fields to backend ENUM values before sending
+      const payload = { ...form } as any;
+      likertKeys.forEach((key) => {
+        if (payload[key]) {
+          payload[key] = mapLikertLabelToEnumValue(payload[key]);
+        }
+      });
+
       const res = await fetch(`${apiBase}/api/evaluations`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error('Failed');
       const created = await res.json();
@@ -223,7 +244,7 @@ export default function Home() {
         </div>
 
         <div className="flex items-center gap-3">
-          <button disabled={loading} className="bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 disabled:opacity-50 shadow" onClick={()=>setStep(Math.min(step+1, totalSteps))}>
+          <button type="submit" disabled={loading} className="bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 disabled:opacity-50 shadow" onClick={()=>setStep(Math.min(step+1, totalSteps))}>
             {loading? 'Submitting...' : 'Submit'}
           </button>
         </div>
